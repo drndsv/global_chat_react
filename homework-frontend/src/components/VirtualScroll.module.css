@@ -1,0 +1,11 @@
+.viewport {
+  overflow: auto;
+}
+
+.spacer {
+  position: relative;
+}
+
+.content {
+  will-change: transform;
+}

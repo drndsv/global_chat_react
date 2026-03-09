@@ -1,0 +1,129 @@
+.page {
+  display: grid;
+  gap: 12px;
+}
+
+.chatContainer {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.error {
+  padding: 10px;
+  border: 1px solid #f3c1c1;
+  background: #fff5f5;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.input {
+  flex: 1;
+}
+
+.messageRow {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.messageRowMine {
+  justify-content: flex-end;
+}
+
+.messageRowOther {
+  justify-content: flex-start;
+}
+
+.username {
+  font-weight: 700;
+  min-width: 72px;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.usernameLeft {
+  opacity: 0.8;
+}
+
+.usernameRight {
+  opacity: 0.7;
+  text-align: right;
+}
+
+.messageBubble {
+  max-width: 70%;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.messageBubbleMine {
+  background: rgba(0, 120, 255, 0.1);
+}
+
+.messageBubbleOther {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.counter {
+  font-size: 12px;
+  color: #666;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .messageRow {
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .username {
+    min-width: 56px;
+    max-width: 56px;
+    font-size: 12px;
+  }
+
+  .messageBubble {
+    max-width: 75%;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .messageRow {
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .username {
+    min-width: 44px;
+    max-width: 44px;
+    font-size: 11px;
+  }
+
+  .messageBubble {
+    max-width: 78%;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+
+  .form {
+    gap: 8px;
+  }
+}
