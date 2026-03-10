@@ -9,3 +9,7 @@
 .content {
   will-change: transform;
 }
+
+.item {
+  width: 100%;
+}

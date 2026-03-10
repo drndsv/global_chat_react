@@ -44,7 +44,6 @@ export function ChatPage() {
           className={`${styles.messageRow} ${
             isMine ? styles.messageRowMine : styles.messageRowOther
           }`}
-          style={{ height: ITEM_HEIGHT }}
         >
           {!isMine && (
             <span className={`${styles.username} ${styles.usernameLeft}`}>
@@ -101,6 +100,7 @@ export function ChatPage() {
           itemHeight={ITEM_HEIGHT}
           overscan={8}
           renderItem={renderItem}
+          getItemKey={(item, index) => `${item.username}-${item.body}-${index}`}
           scrollRef={scrollRef}
         />
       </div>
