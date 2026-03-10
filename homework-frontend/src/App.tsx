@@ -1,68 +1,37 @@
-import "./App.css"
-import { Counter } from "./features/counter/Counter"
-import { Quotes } from "./features/quotes/Quotes"
-import logo from "./logo.svg"
+import { useAppDispatch, useAppSelector } from './app/hooks';
+import { logout, selectAuth } from './features/auth/authSlice';
+import { AuthPage } from './features/auth/AuthPage';
+import { ChatPage } from './features/chat/ChatPage';
 
-const App = () => {
+export default function App() {
+  const auth = useAppSelector(selectAuth);
+  const dispatch = useAppDispatch();
+
+  if (!auth.isAuthenticated) {
+    return <AuthPage />;
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <Counter />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <Quotes />
-        <span>
-          <span>Learn </span>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            React
-          </a>
-          <span>, </span>
-          <a
-            className="App-link"
-            href="https://redux.js.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Redux
-          </a>
-          <span>, </span>
-          <a
-            className="App-link"
-            href="https://redux-toolkit.js.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Redux Toolkit
-          </a>
-          <span>, </span>
-          <a
-            className="App-link"
-            href="https://react-redux.js.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            React Redux
-          </a>
-          ,<span> and </span>
-          <a
-            className="App-link"
-            href="https://reselect.js.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Reselect
-          </a>
-        </span>
-      </header>
-    </div>
-  )
-}
+    <div style={{ maxWidth: 920, margin: '0 auto', padding: 16 }}>
+      <header
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 12,
+        }}
+      >
+        <h2 style={{ margin: 0 }}>Global Chat</h2>
 
-export default App
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ opacity: 0.8 }}>@{auth.user?.username}</span>
+          <button onClick={() => dispatch(logout())}>Logout</button>
+        </div>
+      </header>
+
+      <div style={{ marginTop: 16 }}>
+        <ChatPage />
+      </div>
+    </div>
+  );
+}
