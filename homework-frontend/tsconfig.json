@@ -16,5 +16,6 @@
     "jsx": "react-jsx",
     "types": ["vitest/globals"]
   },
+  "exclude": ["dist", "vite.config.ts", "vite.config.d.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

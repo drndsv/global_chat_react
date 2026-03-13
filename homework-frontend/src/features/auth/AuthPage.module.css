@@ -1,0 +1,43 @@
+.page {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 16px;
+}
+
+.title {
+  margin-top: 0;
+}
+
+.modeSwitcher {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.modeButton {
+  transition: opacity 0.2s ease;
+}
+
+.modeButtonActive {
+  opacity: 1;
+}
+
+.modeButtonInactive {
+  opacity: 0.6;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.error {
+  padding: 10px;
+  border: 1px solid #f3c1c1;
+  background: #fff5f5;
+}
